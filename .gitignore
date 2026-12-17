@@ -1,0 +1,15 @@
+# 開発用（公開しない）
+.claude/
+demo/
+node_modules/
+
+# 環境ファイル・ログ
+.env*
+*.log
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
