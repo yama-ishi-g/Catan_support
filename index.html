@@ -22,10 +22,14 @@
 <body>
 <div id="app">
   <header><div id="status" role="status"></div><button id="undo">取り消し</button></header>
-  <section id="board" aria-label="盤面"></section>
+  <section id="board" aria-label="盤面">
+    <div id="map"></div>
+    <div id="zoom"><button id="whole" hidden>全体</button><button id="closer" aria-label="盤面を拡大">＋</button></div>
+  </section>
   <main id="panel"></main>
   <nav aria-label="画面切り替え"></nav>
 </div>
+<dialog id="custom"><form method="dialog"></form></dialog>
 <div id="toast" role="status"></div>
 <div id="update" hidden>新しい版があります<button>更新する</button></div>
 </body>

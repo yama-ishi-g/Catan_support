@@ -9,9 +9,11 @@ export const R = {wood:'木',sheep:'羊',wheat:'麦',brick:'土',ore:'鉄',paper
 export const SHAPES = {
   base:{n:'基本（19タイル）',rows:[3,4,5,4,3],t:{wood:4,sheep:4,wheat:4,brick:3,ore:3,desert:1},num:n=>n===2||n===12?1:2},
   big:{n:'5〜6人用（30タイル）',rows:[3,4,5,6,5,4,3],t:{wood:6,sheep:6,wheat:6,brick:5,ore:5,desert:2},num:n=>n===2||n===12?2:3},
-  free:{n:'自由（最大37マス）',rows:[4,5,6,7,6,5,4]}
+  free:{n:'自由（37マス）',rows:[4,5,6,7,6,5,4]}
 };
 export const PC = {red:['赤','#d23a33'],blue:['青','#2c60cc'],white:['白','#ffffff'],orange:['橙','#f08c1e'],green:['緑','#2fa058'],brown:['茶','#75472a']};
+/* カスタムのマスに使える色（標準の地形と見分けやすいもの） */
+export const CUSTOM_COLORS = [['紫','#8756b3'],['桃','#e07aa8'],['青緑','#1fa394'],['赤','#a82c2c'],['濃茶','#5c4231'],['水色','#a6dcec'],['濃灰','#46515a'],['黄緑','#d3e04a']];
 export const NUMS = [2,3,4,5,6,8,9,10,11,12], ROLLS = [2,3,4,5,6,7,8,9,10,11,12];
 export const ways = n => 6 - Math.abs(7 - n), hot = n => n === 6 || n === 8;
 

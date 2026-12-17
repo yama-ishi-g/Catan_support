@@ -22,9 +22,15 @@ header{grid-area:head;background:var(--sea);color:#fff;display:flex;align-items:
 .disc.hot{color:var(--hot)}
 #undo{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:#ffffff24;font-size:13px;font-weight:600}
 #undo:disabled{opacity:.4}
-#board{grid-area:board;background:var(--sea);min-height:0;padding:2px calc(var(--sr) + 6px) 8px calc(var(--sl) + 6px)}
+#board{grid-area:board;position:relative;background:var(--sea);min-height:0;padding:2px calc(var(--sr) + 6px) 8px calc(var(--sl) + 6px)}
 .full #board{display:none}
-#board>svg{width:100%;height:100%;display:block}
+#map{width:100%;height:100%;overflow:hidden;touch-action:none}
+#map>svg{width:100%;height:100%;display:block}
+#zoom{position:absolute;right:calc(var(--sr) + 6px);bottom:6px;display:flex;gap:6px}
+#zoom button{min-width:44px;height:44px;padding:0 10px;border-radius:22px;background:#0c2a36e0;color:#fff;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1px #ffffff55}
+#zoom #closer{font-size:20px}
+#zoom button[hidden]{display:none}
+#zoom button:disabled{opacity:.4}
 #panel{grid-area:panel;padding:10px calc(var(--sr) + 12px) 10px calc(var(--sl) + 12px);overflow:auto;min-height:0}
 nav{grid-area:nav;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 var(--sr) var(--sb) var(--sl)}
 nav button{flex:1;min-height:52px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
@@ -34,7 +40,7 @@ nav [aria-current] svg{fill:#17475a2e}
 
 .dim{opacity:.26}
 @media (prefers-reduced-motion:no-preference){.lit .tok{animation:pop .28s ease-out}@keyframes pop{from{transform:scale(.7)}}}
-.hit{fill:transparent;cursor:pointer;touch-action:manipulation}
+.hit{fill:transparent;cursor:pointer}
 
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .pc{background:var(--card);border-radius:10px;padding:6px 8px;min-height:58px;min-width:0}
@@ -89,13 +95,33 @@ td:first-child,th:first-child{text-align:center}
 #update[hidden]{display:none}
 #update button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--glow);color:var(--ink);font-weight:700}
 
+/* カスタムのマス */
+.cn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app:not(.full) #panel{max-height:56dvh}
+dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - var(--st) - var(--sb) - 24px);margin:calc(var(--st) + 12px) auto auto;padding:16px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0c1a20a6}
+.field{display:block;font-size:13px;font-weight:600;margin:10px 0}
+.field[hidden]{display:none}
+.field input{display:block;width:100%;min-height:44px;margin-top:5px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;font-weight:400;background:#fff}
+fieldset{border:0;padding:0;margin:12px 0;min-width:0}
+legend{font-size:13px;font-weight:600;padding:0;margin-bottom:5px}
+dialog label.chip{position:relative;cursor:pointer}
+dialog label.chip input{position:absolute;inset:0;opacity:0;margin:0}
+dialog label.chip:has(:checked){background:var(--sea);color:#fff;box-shadow:none}
+dialog label.chip:has(:focus-visible){outline:3px solid #e08a00;outline-offset:2px}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.foot .chip{padding:0 16px}
+.foot .del{margin-right:auto;color:var(--hot)}
+
 @media (orientation:landscape){
+  #app:not(.full) #panel{max-height:none}
   #app{grid-template:"nav board head" auto "nav board panel" minmax(0,1fr) / auto minmax(0,1fr) minmax(300px,44%)}
   #app.full{grid-template:"nav head" auto "nav panel" minmax(0,1fr) / auto minmax(0,1fr)}
   nav{flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:var(--st) 0 var(--sb) var(--sl)}
   nav button{width:62px}
   header{padding-left:12px}
   #board{padding:calc(var(--st) + 6px) 6px calc(var(--sb) + 6px)}
+  #zoom{right:6px;bottom:calc(var(--sb) + 6px)}
   #panel{padding-left:12px;padding-bottom:calc(var(--sb) + 10px)}
   .num{max-width:48px}
 }

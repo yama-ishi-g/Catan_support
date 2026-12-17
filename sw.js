@@ -1,5 +1,5 @@
 // ファイルを変更して公開するときは、必ずVERSIONを上げる（上げないと利用者に届かない）
-const VERSION = '1';
+const VERSION = '3';
 const PREFIX = 'catan-support-', CACHE = PREFIX + VERSION;
 const FILES = ['./', 'style.css', 'js/app.js', 'js/core.js', 'js/data.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
